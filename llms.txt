@@ -1,0 +1,9 @@
+# 华南理工两科期末复习索引
+
+- [题型与验收](https://raw.githubusercontent.com/YifanLiu-AI/scut-exam-review/main/exam-types.md)
+- [机械教师重点 JSON](https://raw.githubusercontent.com/YifanLiu-AI/scut-exam-review/main/mechanics.json)
+- [流体教师重点 JSON](https://raw.githubusercontent.com/YifanLiu-AI/scut-exam-review/main/fluid.json)
+- [旧卷题源统计](https://raw.githubusercontent.com/YifanLiu-AI/scut-exam-review/main/exam-overlap.md)
+- [知识点降序网页](https://yifanliu-ai.github.io/scut-exam-review/)
+
+JSON 的 topics 按 rank 降序，labels[rank] 为标签。rows 为独立来源记录。解答时请引用课次、PPT 卷页或字幕时间，保留适用条件及考试范围。
