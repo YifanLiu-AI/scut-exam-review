@@ -1,0 +1,100 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>六轮传动 · 跟着画完四问</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f7;color:#172f46;font:16px/1.55 -apple-system,"PingFang SC",sans-serif}main{width:min(1140px,96%);margin:auto}header,footer,nav,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{padding:14px 0}strong{font-size:21px}button,a,select{font:inherit;font-size:14px;font-weight:600;padding:9px 14px;border:0;border-radius:9px;color:#164989;text-decoration:none;cursor:pointer;background:white}a:first-of-type{margin-left:auto}button:hover,.on,#play{background:#165ed5;color:white}button:disabled{opacity:.4}article{background:white;border-radius:17px;box-shadow:0 2px 12px #0f39580b;overflow:hidden}.bar{padding:13px 23px;border-bottom:1px solid #dfe7ee}#stage{display:grid;grid-template-columns:45% 55%}#left{border-right:1px solid #e1e8f0;display:flex;align-items:center;justify-content:center}#right{padding:22px 28px;display:flex;flex-direction:column;justify-content:center}svg{width:100%;display:block;font-family:-apple-system,"PingFang SC",sans-serif}#left svg{max-height:590px}#detail{background:#f3f7fc;border-radius:15px;margin:12px 0 16px}#detail svg{height:240px}h2{font-size:26px;line-height:1.32;margin:6px 0}p{margin:0;font-size:18px;line-height:1.7}#result{margin-top:14px;border-radius:10px;background:#e9f2ff;color:#104f9a;font-size:18px;padding:12px 14px;font-weight:650}#step{color:#145fd2;font-weight:650}.bar span{font-size:14px;font-weight:600}#time{margin-left:auto;color:#597189}footer{padding:12px 16px;background:#f9fbff;border-top:1px solid #dee6ef}input{flex:1;min-width:80px;accent-color:#165ed5}nav{margin:13px 0}nav button{flex:auto;font-size:13px;padding:8px}small{color:#576d83}#left .label{paint-order:stroke;stroke:white;stroke-width:5px;stroke-linejoin:round}
+@media(max-width:720px){#stage{grid-template-columns:100%}#left svg{height:348px}#right{padding:10px 16px}#detail svg{height:168px}#detail{margin:5px 0}h2{font-size:20px}p,#result{font-size:15px}#result{margin-top:7px;padding:6px 9px}.bar{padding:6px 8px}.bar span{font-size:12px}header{padding:6px 0}strong{font-size:16px}a,button,select{font-size:12px;padding:6px}footer{padding:8px;gap:4px;position:sticky;bottom:0}article{overflow:visible}#time{display:none}}
+body.record{background:white}body.record main{width:1120px}body.record header,body.record footer,body.record nav,body.record small{display:none}body.record article{border-radius:0}body.record #stage{height:587px}body.record #left svg{height:580px}body.record #right{padding:18px 28px}
+</style>
+<main><header><strong>六轮传动 · 四问跟画</strong><a href="train.html">转动三维模型 ↗</a><button onclick="seek(4)">接着 1:44:58</button><button onclick="seek(11)">答案总图</button></header>
+<article><div class=bar><b>题图正面</b>　<span style="color:#1665d7">蓝 · 转向</span><span style="color:#cd3148">红 · 轴向力 Fa</span><span style="color:#984e09">棕 · 圆周力 Ft</span><span id=time></span></div>
+<div id=stage><div id=left></div><div id=right><div id=step></div><h2 id=title></h2><div id=detail></div><p id=desc></p><div id=result></div></div></div>
+<footer><button id=prev>上一步</button><button id=play>▶ 自动讲解</button><button id=next>下一步</button><input id=slider type=range min=0 max=11 value=0 aria-label=讲解进度><select id=speed aria-label=播放速度><option value=".75">慢速</option><option value="1" selected>正常</option><option value="1.5">快速</option></select></footer></article>
+<nav id=nav></nav><small>按原视频 1:39:31 至 1:54:48 的解题过程重绘。示意图只比较方向，箭头长度不代表力的大小。按空格播放或暂停，左右键翻步。</small></main>
+<script>
+const $=s=>document.getElementById(s),ink='#233c54',blue='#1460d1',red='#ce314c',gold='#994e07',green='#087b65',gray='#7590a7',purple='#7246ba'
+const data=[
+['主从','先顺着动力走一遍','从轴 Ⅰ 输入，1 推 2。2 和 3 固定在同一根轴上，一起转。接着 3 推 4，4 和 5 又同轴，最后 5 推 6。','每对轮单独看。推别人的是主，被推的是从。','1:39:31'],
+['轴转向','先画轴前侧的运动方向','轴 Ⅰ 前侧向下，轮 1 下端的齿就往纸里走。轮 2 左端的齿也要一起往里走，因此轴 Ⅱ 前侧向左。3、4 外啮合，轴 Ⅲ 前侧就向右。','先画 Ⅱ ←、Ⅲ →。轴 Ⅳ 留到最后。','1:43:33'],
+['锥齿轮','找到小端和大端','看 2 号轮的梯形，顶边短，底边长。直齿锥齿轮的轴向力从小端指向大端。所以 2 的轴向力向下。同理，1 的轴向力向左。','在 2 号轮的啮合点画 Fa₂ ↓。','1:39:59'],
+['抵消','沿两根轴，把红箭头接下去','轴 Ⅱ 上 2 和 3 的轴向力要抵消，2 向下，3 就向上。3 和 4 互相啮合，轴向力相反，4 向下。轴 Ⅲ 上 4 和 5 又要抵消，所以 5 向上。','2 ↓　→　3 ↑　→　4 ↓　→　5 ↑','1:40:15'],
+['斜齿轮','第 1 问 · 为什么 3 是左旋？','用主动轮 3 判断。拇指沿 Fa₃ 朝上，弯曲四指沿轴转动，靠你这一侧的指尖要朝左。把手背朝自己比一下，正好是左手。4 与它平行轴外啮合，旋向相反。','3 左旋，左高右低　＼　　4 右旋　／','1:44:58'],
+['蜗杆','第 2 问 · 5 和 6 为什么同为右旋？','换到主动蜗杆 5。拇指仍沿 Fa₅ 朝上，但轴 Ⅲ 前侧向右，四指也要朝右。这次符合右手。配对的蜗杆和蜗轮旋向相同。','5 右旋，6 也右旋。两条接触线画成平行。','1:46:07'],
+['点和叉','先分清轴前侧和接触点','把纸面想成一扇窗。箭头朝你，看到箭尖，是 ⊙。箭头远离你，看到箭尾，是 ⊗。接下来判断圆周力，要盯着两轮咬住的位置。','⊙ 出纸面，朝你。　⊗ 进纸面，离开你。','1:51:54'],
+['轮 2','第 3 问 · 2 是从动轮，顺着推','从轴 Ⅱ 上方向下看，图的下边靠近你。前侧向左，左端接触点就往图的上方走，也就是进原题纸面。2 被 1 推着走，圆周力与接触点运动同向。','轮 2　轴向力 ↓　圆周力 ⊗ 进纸面','1:52:30'],
+['轮 3','第 3 问 · 3 是主动轮，受到阻力','3 和 2 同轴，左端接触点也向纸里运动。区别在于 3 要推 4，4 会反过来阻碍 3。所以 3 受到的圆周力朝你。','轮 3　轴向力 ↑　圆周力 ⊙ 出纸面','1:53:17'],
+['轮 6','第 3 问 · 5 和 6 换方向看力','5 前侧向右，右端接触点进纸面。5 主动，所以 Ft₅ 出纸面。6 受到反向的力，沿轴 Ⅳ 进纸面。再看 Fa₅ 向上，反过来就是 6 的圆周力向下。','轮 6　轴向力 ⊗ 进纸面　圆周力 ↓','1:52:16'],
+['轴 Ⅳ','第 4 问 · 用手拨一下圆盘','6 是从动轮。左侧接触点受向下的推力。想象手指压着钟面的 9 点往 8 点拨，圆盘就逆时针转。这里始终从原题正面观察。','轴 Ⅱ ←　　轴 Ⅲ →　　轴 Ⅳ ↺ 逆时针','1:54:14'],
+['总图','四问完成 · 对着左图检查','第 1 问　3 左旋，4 右旋。<br>第 2 问　5 右旋，6 右旋。<br>第 4 问　Ⅱ 前侧向左，Ⅲ 前侧向右，Ⅳ 逆时针。','主反从同，看的是啮合点的运动方向。','1:54:48']]
+function line(x,y,u,v,c=ink,w=3){return '<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'}
+function arrow(x,y,u,v,c=blue,w=3.4){let h=Math.atan2(v-y,u-x);return line(x,y,u,v,c,w)+[.51,-.51].map(k=>line(u,v,u-10*Math.cos(h+k),v-10*Math.sin(h+k),c,w)).join('')}
+function txt(x,y,t,c=ink,size=17,b=650){return '<text class="label" x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-weight="'+b+'" text-anchor="middle" dominant-baseline="central">'+t+'</text>'}
+function circle(x,y,r,c=ink,fill='white',sw=2.8){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" fill="'+fill+'" stroke-width="'+sw+'"/>'}
+function sym(x,y,out,c=gold,r=10){return circle(x,y,r,c)+(out?circle(x,y,r*.22,c,c,1):line(x-r*.46,y-r*.46,x+r*.46,y+r*.46,c,2.4)+line(x-r*.46,y+r*.46,x+r*.46,y-r*.46,c,2.4))}
+function arc(x,y,r,start,delta,c){let p=t=>[x+r*Math.cos(t),y+r*Math.sin(t)],s='',t=start;for(let i=1;i<=32;i++){let u=start+delta*i/32;s+=(i===32?arrow:line)(...p(t),...p(u),c,3.5);t=u}return s}
+function path(d,fill='white',color=ink){return '<path d="'+d+'" fill="'+fill+'" stroke="'+color+'" stroke-linejoin="round" stroke-width="3"/>'}
+function box(x,y,w,h,c){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="'+c+'"/>'}
+function hatch(x,y,w,h,right){let s='';for(let i=0;i<4;i++){let X=x+i*w/4;s+=line(X,y,X+(right?-1:1)*10,y+h,purple,2.7)}return s}
+function front(i,t){
+let s='<svg viewBox="0 0 452 560">'
+let loc=[[160,92],[246,151],[239,248],[122,248],[122,403],[229,403]]
+if(i!==11)for(let k of [[0,1,2,3,4,5],[0,1,2,3],[0,1],[1,2,3,4],[2,3],[4,5],[1,2],[1],[2],[4,5],[5]][i]){let [x,y]=loc[k];s+=circle(x,y,[65,76,60,70,56,95][k],'none','#e9f3ff',0)}
+s+=line(35,92,160,92)+line(239,152,239,248)+line(122,248,122,533)+path('M160 26L186 52V126L160 152Z','#cdeaff')+path('M160 152L186 126H292L318 152Z','#cdeaff')+path('M54 232H190V264H54Z M190 232H288V264H190Z','#ffedbe')+path('M104 323H140V483H104Z','#d2f6ec')+circle(229,403,89,ink,'#def6ef')+circle(229,403,8)+path('M224 412L211 433H247L234 412')
+for(let [x,y] of [[239,192],[122,295],[122,510]])for(let k of [-1,1])for(let q=-2;q<=2;q++)s+=line(x+3*k,y+q*4,x+12*k,y+q*4-5,gray,1.6)
+for(let [x,y,z] of [[145,29,1],[335,151,2],[303,247,3],[40,247,4],[89,476,5],[291,369,6],[23,91,'Ⅰ'],[262,194,'Ⅱ'],[96,295,'Ⅲ'],[207,403,'Ⅳ']])s+=txt(x,y,z)
+s+=arrow(121,62,121,118)+txt(90,56,'输入',blue,15)
+if(i===0){let route=[[39,92],[174,92],[174,139],[239,139],[239,247],[122,247],[122,403],[229,403]]
+for(let k=1;k<route.length;k++)s+=arrow(...route[k-1],...route[k],k===4||k===6?gray:blue,3)
+let a=Math.min(6.99,t*7),j=Math.floor(a);s+=circle(...route[j].map((v,k)=>v+(route[j+1][k]-v)*(a-j)),6,gold,'#ffcf49')
+for(let [x,y,z] of [[150,54,'1主'],[257,139,'2从'],[237,247,'3主'],[120,247,'4从'],[122,378,'5主'],[229,369,'6从']])s+=txt(x,y,z,blue,16)}
+if(i>=1)s+=arrow(272,176,207,176)+txt(303,175,'nⅡ',blue)+arrow(90,502,155,502)+txt(181,503,'nⅢ',blue)
+if(i===2)s+=arrow(162,131,92,131,red)+txt(63,130,'Fa₁',red)
+if(i>=2)s+=arrow(180,149,180,193,red)+txt(145,184,'Fa₂',red)
+if(i>=3)s+=arrow(200,234,200,195,red)+txt(230,213,'Fa₃',red)
+if(i>=3&&i!==11)s+=arrow(180,263,180,305,red)+txt(210,291,'Fa₄',red)+arrow(139,389,139,342,red)+txt(166,334,'Fa₅',red)
+if(i>=4)s+=hatch(78,234,90,28,true)+hatch(210,234,72,28,false)+txt(113,222,'4 右旋',purple,15)+txt(302,220,'3 左旋',purple,15)
+if(i>=5){for(let y=350;y<476;y+=27)s+=line(105,y,139,y-14,purple,2.4);s+=line(143,393,168,383,purple,2.4)+line(142,418,170,406,purple,2.4)+txt(62,355,'5 右旋',purple,15)+txt(237,455,'6 右旋',purple,15)}
+if(i>=7)s+=sym(175,140,false)+txt(132,139,'Ft₂',gold)
+if(i>=8)s+=sym(190,248,true)+txt(190,272,'Ft₃',gold,15)
+if(i>=9)s+=sym(145,403,false,red)+txt(176,385,'Fa₆',red)+arrow(151,413,151,464,gold)+txt(179,462,'Ft₆',gold)
+if(i>=10)s+=arc(229,403,54,1.04,-2.42,blue)+txt(349,402,'逆时针',blue,16)
+return s+'</svg>'}
+function detail(i,t){
+let s='<svg viewBox="0 0 500 240">',pi=Math.PI
+if(i===0||i===3){
+let rows=i?[[2,3,'轴 Ⅱ 抵消'],[3,4,'啮合反力'],[4,5,'轴 Ⅲ 抵消']]:[[1,2,'锥齿轮'],[3,4,'斜齿轮'],[5,6,'蜗杆蜗轮']]
+rows.forEach(([a,b,c],k)=>{let y=44+76*k;s+=box(20,y-28,460,56,t*3>=k?'#e1edff':'#fff')+txt(104,y,c)+txt(252,y,i?a+(k%2?' ↑':' ↓'):a+' 主',i?red:blue,22)+arrow(296,y,346,y,gray)+txt(403,y,i?b+(k%2?' ↓':' ↑'):b+' 从',i?red:green,22)})}
+if(i===1||i===7||i===8){let from=i!==8,angle=t*2*pi
+s+=txt(250,20,'从轴 Ⅱ 上方往下看',ink,16)+circle(187,120,70,blue,'#daeaff')+circle(187,120,13,ink,'white')+arc(187,120,46,-1,4.05,blue)+circle(187+57*Math.cos(angle),120+57*Math.sin(angle),5,blue,blue)+txt(187,120,i===8?'3':'2')+arrow(231,192,147,192,blue)+txt(181,220,'靠你的一侧 ←',blue,16)+circle(117,120,5,ink,ink)+arrow(109,120,109,54,blue)+txt(55,55,'齿面 ↑',blue,15)+txt(54,83,'进纸面',blue,15)
+if(i!==1)s+=arrow(90,120,90,from?54:185,gold)+txt(353,82,from?'从动 · 顺着推':'主动 · 受阻力',gold,21)+sym(337,138,!from,gold,16)+txt(402,138,from?'Ft₂':'Ft₃',gold,24)
+else s+=txt(367,80,'轮 2 左端',ink,21)+txt(367,120,'往纸里走',blue,23)+txt(367,166,'前侧就向左',blue,21)}
+if(i===2)s+=path('M85 139L144 75H356L415 139Z','#cfebff')+txt(250,53,'小端 · 短边')+txt(250,165,'大端 · 长边')+arrow(124,104,124,202,red,5)+txt(84,185,'Fa₂',red,21)
+if(i===4||i===5){
+let left=i===4;s+='<g transform="'+(left?'translate(0 0)':'translate(500 0) scale(-1 1)')+'">'+box(199,13,76,212,'#b3c9df')+path('M269 202 L178 202 Q148 197 149 182 Q149 171 162 168 L144 168 Q122 166 125 154 Q126 143 142 142 L133 142 Q114 138 119 126 Q120 115 140 115 L149 115 Q131 111 135 99 Q138 88 153 88 L240 88 L240 38 Q243 17 259 20 Q274 21 274 40 L288 136 Q290 178 269 202Z','#ffddb6','#ab693f')+line(145,115,191,115,'#bd7848',2)+line(142,142,187,142,'#bd7848',2)+line(162,168,194,168,'#bd7848',2)+arrow(308,105,308,25,red,4)+arrow(219,134,127,134,blue,4)+'</g>'
+let x=left?395:100;s+=txt(x,45,left?'拇指 ↑ Fa₃':'拇指 ↑ Fa₅',red,17)+txt(x,100,left?'四指 ←':'四指 →',blue,19)+txt(x,158,left?'左手':'右手',purple,27)+txt(250,221,'手背朝你 · 四指弯向轴的背面',ink,15)}
+if(i===6){s+=sym(130,90,true,gold,41)+sym(370,90,false,gold,41)+txt(130,161,'出纸面',gold,22)+txt(370,161,'进纸面',gold,22)+txt(130,198,'看到箭尖')+txt(370,198,'看到箭尾')}
+if(i===9){s+=txt(111,34,'蜗杆 5',green,22)+txt(388,34,'蜗轮 6',green,22)+txt(112,95,'Ft₅',gold,24)+sym(168,95,true,gold,14)+arrow(210,95,289,95,gray)+txt(355,95,'Fa₆',red,24)+sym(412,95,false,red,14)+txt(145,167,'Fa₅ ↑',red,24)+arrow(210,167,289,167,gray)+txt(380,167,'Ft₆ ↓',gold,24)+txt(250,215,'同一个接触点，力的方向相反',ink,16)}
+if(i===10){s+=circle(231,119,93,green,'#d5f5ed')+circle(231,119,12)+arc(231,119,59,1,-3.3,blue)+arrow(132,119,132,201,gold,5)+txt(90,163,'Ft₆',gold,23)+txt(405,120,'逆时针',blue,25)
+for(let j=0;j<12;j++){let a=j*pi/6-pi/2;s+=txt(231+77*Math.cos(a),119+77*Math.sin(a),j||12,ink,15)}
+let a=pi-Math.min(1,t*1.7)*pi/3;s+=circle(231+93*Math.cos(a),119+93*Math.sin(a),7,blue,blue)}
+if(i===11){s+=txt(250,24,'第 3 问 · 在啮合点标力',ink,18)+txt(83,66,'轮号')+txt(218,66,'轴向力 Fa',red)+txt(384,66,'圆周力 Ft',gold)
+;[[2,'↓','⊗ 进'],[3,'↑','⊙ 出'],[6,'⊗ 进','↓']].forEach(([n,a,b],j)=>{let y=108+j*48;s+=box(32,y-21,436,42,'#fff')+txt(83,y,n,ink,21)+txt(218,y,a,red,24)+txt(384,y,b,gold,24)})}
+return s+'</svg>'}
+let index=4,auto=false,start=performance.now(),last=-1
+const rec=location.hash==='#record'
+if(rec)document.body.classList.add('record')
+data.forEach(([label],i)=>{let b=document.createElement('button');b.textContent=(i+1)+' '+label;b.onclick=()=>seek(i);$('nav').append(b)})
+function render(i,t){
+let [name,title,desc,res,time]=data[i]
+if(last!==i){
+ $('title').textContent=title;$('desc').innerHTML=desc;$('result').textContent=res;$('step').textContent='第 '+(i+1)+' / 12 步　·　'+name;$('time').textContent='原课 '+time;$('slider').value=i
+ ;[...$('nav').children].forEach((b,k)=>b.classList.toggle('on',k===i));$('prev').disabled=i===0;$('next').textContent=i===11?'从头学':'下一步';$('left').innerHTML=front(i,t)
+}
+if(i===0)$('left').innerHTML=front(i,t)
+if(last!==i||[0,1,3,7,8,10].includes(i))$('detail').innerHTML=detail(i,t)
+last=i}
+function seek(i){index=i;start=performance.now();render(i,0)}
+function play(){if(index===11&&!auto)seek(0);auto=!auto;start=performance.now();$('play').textContent=auto?'Ⅱ 暂停讲解':'▶ 自动讲解'}
+$('play').onclick=play;$('prev').onclick=()=>seek(Math.max(0,index-1));$('next').onclick=()=>seek((index+1)%12);$('slider').oninput=e=>seek(+e.target.value)
+onkeydown=e=>{if(['SELECT','INPUT','BUTTON'].includes(e.target.tagName))return;if(e.key===' '){e.preventDefault();play()}if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()}
+function animate(){let dt=(performance.now()-start)*Number($('speed').value);if(auto&&dt>11500){if(index===11)play();else seek(index+1)}else render(index,dt%4500/4500);requestAnimationFrame(animate)}
+if(!rec){if(location.hash==='#start')index=0;animate()}
+</script></html>
